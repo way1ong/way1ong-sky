@@ -60,6 +60,7 @@ src/photos/            фото тіл для карток (NASA); запис і
 src/photos/sites/      фото з місць посадок «Аполлонів»; src/data/sites.json — координати, дати, екіпажі, числа місій зі сторінок NASA
 scripts/claude-page.mjs  програма одним файлом для тестової сторінки claude.ai
 scripts/pwa.ts, sw-template.js  збірка: маніфест, іконки й службовий скрипт (встановлення, без інтернету)
+src/ui/keep-files.ts, installed.ts  встановлена програма просить браузер зберігати її файли надійно (щоб не викинув, коли бракує місця)
 scripts/make-icons.mjs, icon-art.mjs  іконки з кольорів tokens.css (Playwright); файли в src/icons/ руками не правити
 scripts/audit.mjs      розкладка й доступність збірки в браузері (Playwright; axe-core — за ключем)
 scripts/check-live.mjs  звіряє сторінку на справжній адресі зі збіркою (після викладки)
