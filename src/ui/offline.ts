@@ -5,6 +5,9 @@
 // A new version is fetched in the background and waits: the open page keeps its own files. The person is
 // told that it waits and may switch to it with one press (the owner's decision of 26.11: every program tells
 // of its updates); without that press it takes over when every page of the app has been closed.
+import { installed } from './installed.ts';
+import { keepFiles } from './keep-files.ts';
+
 export function isAppPage(): boolean {
   return document.querySelector('link[rel="manifest"]') !== null && window.self === window.top;
 }
@@ -51,5 +54,7 @@ export function keepOffline(): void {
   window.addEventListener('load', () => {
     // Without the worker the app still works online, so a refusal needs no message.
     navigator.serviceWorker.register('./sw.js').then(watch).catch(() => undefined);
+    // An installed app asks the browser to keep its files when the device runs short of room (keep-files.ts).
+    if (installed()) keepFiles();
   });
 }
